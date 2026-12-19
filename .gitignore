@@ -8,3 +8,5 @@ __pycache__/
 !/lidar/rooms/room02_20261219_011455/
 /lidar/rooms/room02_20261219_011455/*
 !/lidar/rooms/room02_20261219_011455/raw/
+/vision_d435/captures/
+/vision_d435/examples_out/

@@ -1,0 +1,12 @@
+name: smarttile_vision
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - opencv-python==4.13.0.92
+      - pyrealsense2==2.58.2.10647
+      - shapely==2.1.2
+      - pyyaml==6.0.4

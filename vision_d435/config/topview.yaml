@@ -1,0 +1,7 @@
+# make_topview.py 설정
+
+mm_per_px: 0.5          # 도면 이미지 해상도
+margin_mm: 40           # 외곽 바깥으로 더 그릴 폭
+edge_skip_mm: 12        # 외곽선에서 이만큼 떨어진 띠로 기준면을 맞춘다 (깊이는 모서리에서 부정확)
+edge_band_mm: 20        # 띠의 폭
+min_side_mm: 100        # 이보다 작은 외곽은 무시
