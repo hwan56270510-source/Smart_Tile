@@ -1,0 +1,34 @@
+# YDLIDAR X2L 수집 설정
+# 명령행 인자(--port 등)를 주면 이 값보다 우선한다.
+
+serial:
+  port: auto            # "auto" = CP210x(VID 10C4:EA60) 포트 자동 검색, 또는 "COM3" 처럼 지정
+  baudrate: 115200
+
+lidar:
+  scan_frequency_hz: 7.0   # X2L 은 단일 채널이라 실제 회전수는 모터 전압으로 정해짐 (기록용 요청값)
+  sample_rate_k: 4         # SDK 자동 판별 결과 4K (2026-11-22 로그)
+  single_channel: true
+  intensity: false
+  motor_dtr_ctrl: false    # SDK 문서의 X2L 권장값은 true. 2026-11-22 실패는 SDK 쓰기 버그 때문이었고, 패치 후 true 는 아직 시험 안 함
+  min_angle_deg: -180.0
+  max_angle_deg: 180.0
+  min_range_m: 0.10        # SDK 단계 거리 범위 (이 범위 밖은 SDK 가 0 으로 돌려줌)
+  max_range_m: 8.0
+
+filter:
+  # CSV 에 저장할 유효 거리 범위. 원본 보존을 위해 SDK 범위와 같거나 넓게 둔다.
+  min_range_m: 0.12
+  max_range_m: 8.0
+
+coordinates:
+  # x = r cos(θ),  y = sign * r sin(θ)
+  # true  → y = -r sin(θ)  (SDK 각도가 시계방향일 때 반시계 좌표계로 맞춤)
+  # false → y = +r sin(θ)
+  # [확정 2026-11-22] X2L 정면(0°, 그래프 +X) = 모터가 있는 쪽. 좌/우 인식 실험으로 true 확인.
+  mirror_y: true
+
+capture:
+  key_duration_s: 5        # 키 측정 모드(기본): Space 한 번에 수집할 시간
+  default_duration_s: 0    # 즉시 수집 모드(--auto): 0 = 창을 닫거나 Ctrl+C 할 때까지
+  plot_range_m: 4.0        # 실시간 그래프 표시 범위 (±m)

@@ -1,0 +1,50 @@
+# generate_map.py 파라미터 (단위: m, deg)
+
+filter:
+  min_range_m: 0.12
+  max_range_m: 8.0
+  bin_deg: 0.5            # 각도 bin 폭. bin 마다 여러 스캔의 거리 중앙값을 취한다
+  min_count_ratio: 0.2    # bin 표본 수가 (전체 bin 표본 수 중앙값 × 비율) 미만이면 버림
+  max_iqr_m: 0.02         # bin 안 거리 IQR 이 max(max_iqr_m, max_iqr_ratio × r) 보다 크면
+  max_iqr_ratio: 0.05     #   (경계 혼합 픽셀 등) 불안정한 bin 으로 보고 버림
+
+walls:
+  ransac_threshold_m: 0.012   # 직선 inlier 거리
+  ransac_iterations: 300
+  min_points: 8               # 선분 최소 점 수
+  min_length_m: 0.05          # 선분 최소 길이
+  max_gap_m: 0.05             # 같은 직선 위에서 이보다 큰 틈이면 다른 선분으로 분리
+  gap_factor: 4.0             #   (먼 거리는 점 간격이 넓으므로 r × 각도분해능 × factor 와 비교)
+  seed: 0
+  manhattan: true             # 벽 방향을 서로 직교하는 주 방향 2개로 스냅
+  snap_tol_deg: 12
+  merge_angle_tol_deg: 3      # 같은 벽으로 병합할 각도/오프셋 허용치
+  merge_offset_tol_m: 0.025
+  boundary_tol_m: 0.03        # 볼록 껍질 경계에서 이 거리 이내 선분 = 외곽 벽, 그 밖 = 내부(장애물)
+  boundary_tol_ratio: 0.05    #   (max(abs, ratio × √hull면적))
+
+obstacles:
+  eps_m: 0.04                 # DBSCAN eps (먼 거리 점 간격 고려해 r × 분해능 × eps_factor 와 큰 값)
+  eps_factor: 3.0
+  min_samples: 5
+  wall_margin_m: 0.02         # 벽에서 이 거리 이내 점은 장애물 후보에서 제외
+  buffer_m: 0.01              # 장애물 폴리곤 여유
+  min_area_m2: 0.0001
+
+# merge_map.py (여러 지점 합치기)
+merge:
+  max_rot_deg: 12             # 지점 간 센서 방향 차이 허용 범위
+  max_residual_mm: 10         # 정합 잔차 중앙값이 이보다 크면 경고
+  max_gap_deg: 5              # 이보다 큰 무반사 각도 틈은 모르는 영역
+  close_m: 0.015              # 빈 공간의 얇은 틈 메우기
+  simplify_m: 0.006           # 외곽선 단순화 허용 오차
+  attached_min_thickness_m: 0.08   # 벽에 붙은 물체로 볼 최소 두께 / 면적
+  attached_min_area_m2: 0.01
+  wall_margin_m: 0.05         # 벽에서 이 거리 이내 점은 독립 물체로 보지 않음
+  eps_m: 0.04
+  min_samples: 4
+  min_views: 2                # 독립 물체는 최소 이만큼의 지점에서 보여야 함
+  circle_min_cover_deg: 150   # 원(배관)으로 인정할 조건
+  circle_max_radius_m: 0.10
+  circle_max_rms_m: 0.006
+  clearance_m: 0.0            # 시공 가능 영역에서 물체 둘레로 더 뺄 여유

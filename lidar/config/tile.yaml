@@ -1,0 +1,21 @@
+# plan_tiles.py 설정 (단위: mm)
+
+tile:
+  width: 300
+  height: 300
+  per_box: 16
+
+joint:
+  grout: 3            # 타일 사이 줄눈 폭 → 격자 간격 = 타일 + 줄눈
+  wall_gap: 3         # 벽과 타일 사이 간격
+  obstacle_gap: 3     # 세면대·배관 둘레 간격
+
+count:
+  spare_ratio: 0.10   # 권장 반입량 여유율
+  tolerance: 5        # 이보다 얇게 모자라거나 걸치는 것은 무시 (LiDAR 오차 수준)
+
+search:               # 격자 시작 위치 탐색
+  step: 10
+  min_piece: 50       # 폭이 이보다 좁은 조각 = 얇은 조각
+  cut_weight: 0.5     # 점수 = 필요한 타일 수 + cut_weight × 절단 수 + sliver_weight × 얇은 조각 수
+  sliver_weight: 1.0

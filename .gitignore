@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# 측정 데이터는 올리지 않는다 (예제 원본만 예외)
+/lidar/rooms/*
+!/lidar/rooms/room02_20261219_011455/
+/lidar/rooms/room02_20261219_011455/*
+!/lidar/rooms/room02_20261219_011455/raw/

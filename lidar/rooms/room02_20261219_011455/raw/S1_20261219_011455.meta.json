@@ -1,0 +1,49 @@
+{
+  "created": "2026-12-19T01:14:55",
+  "port": "COM3",
+  "session": "room02",
+  "point": "S1",
+  "note": "",
+  "duration_s_requested": 5.0,
+  "config": {
+    "serial": {
+      "port": "auto",
+      "baudrate": 115200
+    },
+    "lidar": {
+      "scan_frequency_hz": 7.0,
+      "sample_rate_k": 4,
+      "single_channel": true,
+      "intensity": false,
+      "motor_dtr_ctrl": false,
+      "min_angle_deg": -180.0,
+      "max_angle_deg": 180.0,
+      "min_range_m": 0.1,
+      "max_range_m": 8.0
+    },
+    "filter": {
+      "min_range_m": 0.12,
+      "max_range_m": 8.0
+    },
+    "coordinates": {
+      "mirror_y": true
+    },
+    "capture": {
+      "key_duration_s": 5,
+      "default_duration_s": 0,
+      "output_dir": "data/raw",
+      "plot_range_m": 4.0
+    }
+  },
+  "stats": {
+    "scans": 66,
+    "points_total": 13970,
+    "valid_points_per_scan_mean": 211.7,
+    "valid_points_per_scan_min": 209,
+    "valid_points_per_scan_max": 213,
+    "raw_points_per_scan_mean": 251.0
+  },
+  "duration_s_actual": 5.02,
+  "complete": true,
+  "doProcessSimple_failures": 0
+}
